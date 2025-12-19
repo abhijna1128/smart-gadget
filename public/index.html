@@ -2,215 +2,60 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Smart Gadget Planner</title>
-
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background: #eef1f7;
-            margin: 0;
-            padding: 0;
-            transition: background 0.3s, color 0.3s;
-        }
-
-        body.dark {
-            background: #1e1e2f;
-            color: #e0e0e0;
-        }
-
-        .container {
-            width: 95%;
-            max-width: 750px;
-            margin: auto;
-            margin-top: 40px;
-            background: #fff;
-            padding: 25px;
-            border-radius: 15px;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
-            transition: background 0.3s, color 0.3s;
-        }
-
-        body.dark .container {
-            background: #2a2a3d;
-            color: #e0e0e0;
-        }
-
-        h1 {
-            text-align: center;
-            margin-bottom: 20px;
-            color: #333;
-        }
-
-        body.dark h1 {
-            color: #e0e0e0;
-        }
-
-        .row {
-            display: flex;
-            gap: 10px;
-            flex-wrap: wrap;
-        }
-
-        input, select {
-            flex: 1;
-            padding: 10px;
-            border: 1px solid #ccc;
-            border-radius: 10px;
-            font-size: 16px;
-            transition: background 0.3s, color 0.3s;
-        }
-
-        body.dark input, body.dark select {
-            background: #3a3a4d;
-            color: #e0e0e0;
-            border: 1px solid #555;
-        }
-
-        button {
-            padding: 12px 20px;
-            border: none;
-            background: #4CAF50;
-            color: white;
-            cursor: pointer;
-            border-radius: 10px;
-            font-size: 15px;
-            transition: background 0.3s;
-        }
-
-        button:hover {
-            background: #3e8e41;
-        }
-
-        .secondary {
-            background: #2196F3;
-        }
-
-        .secondary:hover {
-            background: #0b7dda;
-        }
-
-        .list-container {
-            margin-top: 25px;
-        }
-
-        .card {
-            padding: 14px;
-            background: #fafafa;
-            border-radius: 10px;
-            margin-bottom: 12px;
-            border-left: 5px solid #2196F3;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            transition: transform 0.1s ease, background 0.3s, color 0.3s;
-        }
-
-        body.dark .card {
-            background: #3a3a4d;
-            color: #e0e0e0;
-        }
-
-        .card:hover {
-            transform: scale(1.02);
-        }
-
-        .title {
-            font-weight: bold;
-            font-size: 18px;
-        }
-
-        .category {
-            font-size: 14px;
-            color: #777;
-        }
-
-        body.dark .category {
-            color: #ccc;
-        }
-
-        .actions button {
-            margin-left: 10px;
-            background: #FF5722;
-        }
-
-        .actions button:hover {
-            background: #e04617;
-        }
-
-        .edit-btn {
-            background: #FFC107;
-        }
-
-        .edit-btn:hover {
-            background: #d39b06;
-        }
-
-        .empty {
-            color: gray;
-            font-style: italic;
-            text-align: center;
-            margin-top: 20px;
-        }
-
-        .search {
-            margin-top: 15px;
-            text-align: center;
-        }
-
-        .search input {
-            width: 70%;
-        }
-
-        .sort-select {
-            margin-left: 10px;
-            padding: 8px;
-        }
-
-        /* Dark Mode Toggle Button */
-        #darkModeToggle {
-            float: right;
-            background: #555;
-            margin-top: -40px;
-        }
-
-        #darkModeToggle:hover {
-            background: #777;
-        }
-
-    </style>
+    <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
-<div class="container">
 
-    <h1>Smart Gadget Planner</h1>
-    <button id="darkModeToggle" onclick="toggleDarkMode()">🌙 Dark Mode</button>
-
-    <div class="row">
-        <input id="name" placeholder="Gadget name...">
-        <select id="category">
-            <option value="Phone">📱 Phone</option>
-            <option value="Laptop">💻 Laptop</option>
-            <option value="Smartwatch">⌚ Smartwatch</option>
-            <option value="Other">🔧 Other</option>
-        </select>
-        <button onclick="add()">Add</button>
+    <div class="background-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
     </div>
 
-    <div class="search">
-        <input id="search" placeholder="Search gadgets..." oninput="loadList()">
-        <select id="sort" class="sort-select" onchange="loadList()">
-            <option value="az">Sort A → Z</option>
-            <option value="za">Sort Z → A</option>
-            <option value="new">Newest First</option>
-        </select>
+    <div class="container">
+        <header>
+            <h1>Gadget Planner</h1>
+            <button class="theme-toggle" id="darkModeToggle" onclick="toggleDarkMode()" aria-label="Toggle Dark Mode">
+                🌙
+            </button>
+        </header>
+
+        <div class="input-group">
+            <input id="name" type="text" placeholder="Enter gadget name..." aria-label="Gadget Name">
+            <select id="category" aria-label="Gadget Category">
+                <option value="Phone">📱 Phone</option>
+                <option value="Laptop">💻 Laptop</option>
+                <option value="Smartwatch">⌚ Smartwatch</option>
+                <option value="Tablet">📟 Tablet</option>
+                <option value="Accessory">🎧 Accessory</option>
+                <option value="Other">🔧 Other</option>
+            </select>
+            <button class="btn btn-primary" onclick="add()">
+                <span class="icon">+</span> Add Gadget
+            </button>
+        </div>
+
+        <div class="controls">
+            <div class="search-box">
+                <span class="search-icon">🔍</span>
+                <input id="search" placeholder="Search gadgets..." oninput="loadList()">
+            </div>
+            <select id="sort" onchange="loadList()">
+                <option value="new">Newest First</option>
+                <option value="old">Oldest First</option>
+                <option value="az">A → Z</option>
+                <option value="za">Z → A</option>
+            </select>
+            <button class="btn btn-secondary" onclick="loadList()">↻ Refresh</button>
+        </div>
+
+        <div class="gadget-list" id="list">
+            <!-- Items will be injected here -->
+        </div>
     </div>
 
-    <button class="secondary" onclick="loadList()">Refresh</button>
-
-    <div class="list-container" id="list"></div>
-</div>
-
-<script src="script.js"></script>
+    <script src="script.js"></script>
 </body>
 </html>

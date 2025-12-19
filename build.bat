@@ -1,1 +1,1 @@
-g++ main.cpp -std=gnu++17 -lws2_32 -o app.exe
+g++ main.cpp -std=gnu++17 -DJSON_HAS_CPP_17 -lws2_32 -o app.exe

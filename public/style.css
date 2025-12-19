@@ -1,0 +1,419 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap');
+
+:root {
+    --primary-color: #6C63FF;
+    --secondary-color: #2F2E41;
+    --accent-color: #FF6584;
+    --background-light: #F0F2F5;
+    --text-light: #2d3748;
+    --text-dark: #f7fafc;
+    --card-bg-light: rgba(255, 255, 255, 0.7);
+    --card-bg-dark: rgba(30, 30, 47, 0.7);
+    --glass-border: rgba(255, 255, 255, 0.2);
+    --shadow-light: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+    --transition-speed: 0.3s;
+}
+
+body.dark {
+    --background-light: #1a1a2e;
+    --text-light: #e0e0e0;
+    --card-bg-light: var(--card-bg-dark);
+    --shadow-light: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Outfit', sans-serif;
+    background: var(--background-light);
+    color: var(--text-light);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    padding: 2rem;
+    transition: background var(--transition-speed), color var(--transition-speed);
+    overflow-x: hidden;
+}
+
+/* Background Blobs */
+.background-blobs {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.6;
+    animation: float 10s infinite alternate;
+}
+
+.blob-1 {
+    top: -10%;
+    left: -10%;
+    width: 500px;
+    height: 500px;
+    background: #6C63FF;
+}
+
+.blob-2 {
+    bottom: -10%;
+    right: -10%;
+    width: 400px;
+    height: 400px;
+    background: #FF6584;
+    animation-delay: -5s;
+}
+
+.blob-3 {
+    top: 40%;
+    left: 40%;
+    width: 300px;
+    height: 300px;
+    background: #00d4ff;
+    animation-duration: 15s;
+}
+
+@keyframes float {
+    0% {
+        transform: translate(0, 0);
+    }
+
+    100% {
+        transform: translate(30px, 30px);
+    }
+}
+
+/* Container */
+.container {
+    width: 100%;
+    max-width: 800px;
+    background: var(--card-bg-light);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--glass-border);
+    border-radius: 24px;
+    padding: 2.5rem;
+    box-shadow: var(--shadow-light);
+    position: relative;
+    z-index: 1;
+}
+
+/* Header */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+}
+
+h1 {
+    font-weight: 600;
+    font-size: 2rem;
+    background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    letter-spacing: -0.5px;
+}
+
+/* Dark Mode Toggle */
+.theme-toggle {
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    padding: 0.5rem;
+    border-radius: 50%;
+    transition: transform var(--transition-speed), background var(--transition-speed);
+    color: var(--text-light);
+}
+
+.theme-toggle:hover {
+    background: rgba(0, 0, 0, 0.05);
+    transform: rotate(15deg);
+}
+
+body.dark .theme-toggle:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+/* Input Group */
+.input-group {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+}
+
+input,
+select {
+    padding: 1rem 1.2rem;
+    border-radius: 12px;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    background: rgba(255, 255, 255, 0.8);
+    font-family: inherit;
+    font-size: 1rem;
+    outline: none;
+    transition: all 0.2s;
+    flex: 1;
+    min-width: 200px;
+}
+
+body.dark input,
+body.dark select {
+    background: rgba(0, 0, 0, 0.2);
+    border-color: rgba(255, 255, 255, 0.1);
+    color: white;
+}
+
+input:focus,
+select:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(108, 99, 255, 0.2);
+}
+
+/* Buttons */
+.btn {
+    padding: 1rem 2rem;
+    border: none;
+    border-radius: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    font-size: 1rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--primary-color), #8e84ff);
+    color: white;
+    box-shadow: 0 4px 15px rgba(108, 99, 255, 0.3);
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(108, 99, 255, 0.4);
+}
+
+.btn-secondary {
+    background: rgba(0, 0, 0, 0.05);
+    color: var(--text-light);
+}
+
+body.dark .btn-secondary {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.btn-secondary:hover {
+    background: rgba(0, 0, 0, 0.1);
+}
+
+/* Controls */
+.controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.search-box {
+    position: relative;
+    flex: 2;
+}
+
+.search-icon {
+    position: absolute;
+    left: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    opacity: 0.5;
+}
+
+.search-box input {
+    padding-left: 2.5rem;
+    width: 100%;
+}
+
+/* List */
+.gadget-list {
+    display: grid;
+    gap: 1rem;
+}
+
+.gadget-card {
+    background: rgba(255, 255, 255, 0.9);
+    padding: 1.5rem;
+    border-radius: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    border-left: 6px solid var(--primary-color);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    /* Subtle shadow by default */
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+body.dark .gadget-card {
+    background: rgba(30, 30, 47, 0.85);
+    /* More opaque in dark mode too */
+    border-color: rgba(255, 255, 255, 0.05);
+    border-left-color: #8e84ff;
+}
+
+.gadget-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+    background: #fff;
+}
+
+body.dark .gadget-card:hover {
+    background: #252538;
+}
+
+.gadget-info {
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+}
+
+.gadget-icon {
+    width: 48px;
+    height: 48px;
+    background: var(--background-light);
+    border-radius: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.5rem;
+    box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+body.dark .gadget-icon {
+    background: rgba(0, 0, 0, 0.2);
+}
+
+.gadget-details h3 {
+    font-size: 1.2rem;
+    margin-bottom: 0.3rem;
+    color: var(--text-light);
+    font-weight: 600;
+}
+
+body.dark .gadget-details h3 {
+    color: var(--text-dark);
+}
+
+/* Category Badge */
+.category-badge {
+    display: inline-block;
+    padding: 0.25rem 0.6rem;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    background: rgba(108, 99, 255, 0.1);
+    color: var(--primary-color);
+}
+
+body.dark .category-badge {
+    background: rgba(142, 132, 255, 0.2);
+    color: #b3aaff;
+}
+
+/* Actions */
+.gadget-actions {
+    display: flex;
+    gap: 0.8rem;
+    opacity: 0.8;
+    transition: opacity 0.2s;
+}
+
+.gadget-card:hover .gadget-actions {
+    opacity: 1;
+}
+
+.action-btn {
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: all 0.2s;
+}
+
+.action-btn svg {
+    width: 16px;
+    height: 16px;
+    stroke: currentColor;
+    stroke-width: 2;
+    fill: none;
+}
+
+.edit-btn {
+    background: rgba(246, 173, 85, 0.15);
+    color: #d69e2e;
+}
+
+.edit-btn:hover {
+    background: rgba(246, 173, 85, 0.25);
+    transform: translateY(-2px);
+}
+
+.delete-btn {
+    background: rgba(252, 129, 129, 0.15);
+    color: #e53e3e;
+}
+
+.delete-btn:hover {
+    background: rgba(252, 129, 129, 0.25);
+    transform: translateY(-2px);
+}
+
+body.dark .edit-btn {
+    background: rgba(246, 173, 85, 0.1);
+    color: #fbd38d;
+}
+
+body.dark .delete-btn {
+    background: rgba(252, 129, 129, 0.1);
+    color: #fc8181;
+}
+
+.edit-icon:hover {
+    color: #f6ad55;
+    background: rgba(246, 173, 85, 0.1);
+}
+
+.delete-icon:hover {
+    color: #fc8181;
+    background: rgba(252, 129, 129, 0.1);
+}
+
+.empty-state {
+    text-align: center;
+    padding: 3rem;
+    opacity: 0.7;
+    font-size: 1.1rem;
+}
